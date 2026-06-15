@@ -1,0 +1,188 @@
+:root {
+  color-scheme: dark;
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  --bg: rgb(21, 20, 24);
+  --panel: rgba(28, 27, 32, 0.94);
+  --panel-solid: rgb(21, 20, 24);
+  --panel-2: rgba(255, 255, 255, 0.04);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(88, 166, 255, 0.35);
+  --text: #ececef;
+  --muted: #8b8a92;
+  --accent: rgb(88, 166, 255);
+  --accent-2: rgb(88, 166, 255);
+  --accent-hover: rgb(120, 185, 255);
+  --accent-dim: rgba(88, 166, 255, 0.14);
+  --success: #34d399;
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  background: var(--bg);
+  color: var(--text);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+body.map-dragging,
+body.map-dragging * {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  cursor: grabbing !important;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background: rgb(21, 20, 24);
+}
+
+/* ── Map area ── */
+
+.map-shell {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  background: rgb(21, 20, 24);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.map-shell svg,
+.map-shell svg text {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.map-shell:active {
+  cursor: grabbing;
+}
+
+.zoom-debug {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 5;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(8, 12, 20, 0.72);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--accent);
+  pointer-events: none;
+}
+
+.map-stage {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.map-image {
+  position: absolute;
+  opacity: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.label-overlay {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 4;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dot-group {
+  pointer-events: all;
+  cursor: pointer;
+}
+
+.player-marker {
+  pointer-events: all;
+}
+
+.player-name {
+  fill: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  stroke: #000;
+  stroke-width: 2px;
+  paint-order: stroke fill;
+}
+
+.player-dist {
+  fill: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  stroke: #000;
+  stroke-width: 2px;
+  paint-order: stroke fill;
+}
+
+.player-dist.local {
+  fill: #a855f7;
+}
+
+.esp-item {
+  pointer-events: none;
+}
+
+.esp-icon {
+  font-size: 11px;
+}
+
+.esp-label {
+  font-size: 11px;
+  font-weight: 700;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  stroke: #000;
+  stroke-width: 2.5px;
+  paint-order: stroke fill;
+}
+
+.esp-label.resource {
+  fill: #d7ff4b;
+}
+
+.esp-label.loot {
+  fill: #ff3dff;
+}
+
+.esp-label.foundation {
+  fill: #7ec8ff;
+}
+
+.foundation-marker {
+  pointer-events: none;
+}
+
+.foundation-shape {
+  opacity: 0.92;
+}
